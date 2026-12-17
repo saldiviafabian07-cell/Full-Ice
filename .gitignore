@@ -1,0 +1,7 @@
+# Archivos locales del sistema
+.DS_Store
+Thumbs.db
+
+# Salidas temporales y herramientas locales
+work/
+node_modules/

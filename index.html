@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Full Ice — streetwear exclusivo por encargo.">
+  <title>Full Ice — Streetwear por encargo</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="announcement-bar">
+    <span>FULL ICE / STREETWEAR POR ENCARGO</span>
+    <span class="announcement-note">MARCAS SELECCIONADAS · ATENCIÓN PERSONALIZADA</span>
+  </div>
+
+  <header class="site-header" id="inicio">
+    <a class="brand" href="#inicio" aria-label="Full Ice, volver al inicio">
+      <img src="./assets/full-ice-logo.png" alt="Full Ice" class="brand-logo">
+      <span class="brand-fallback">FULL ICE</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#catalogo">Marcas</a>
+      <a href="#como-comprar">Cómo comprar</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button" id="searchToggle" type="button" aria-label="Abrir búsqueda" title="Buscar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+      </button>
+      <button class="cart-button" id="cartToggle" type="button" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2l1.5 10.2a2 2 0 0 0 2 1.8h7.8a2 2 0 0 0 2-1.7L21 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+        <span>Carrito</span>
+        <b id="cartCount">0</b>
+      </button>
+    </div>
+  </header>
+
+  <div class="search-panel" id="searchPanel" aria-hidden="true">
+    <div class="search-inner">
+      <label for="searchInput">Buscar en Full Ice</label>
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="searchInput" type="search" placeholder="Busca por marca, modelo o categoría" autocomplete="off">
+        <button id="searchClose" type="button" aria-label="Cerrar búsqueda">Esc</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero-section">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> FULL ICE / 001</p>
+        <h1>Lo que buscas.<br><em>Lo conseguimos.</em></h1>
+        <div class="hero-actions">
+          <a href="#catalogo" class="button button-primary">Explorar catálogo <span>↗</span></a>
+          <a href="#como-comprar" class="text-link">Cómo funciona <span>↓</span></a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>47</strong><span>marcas<br>identificadas</span></div>
+          <div><strong>128</strong><span>modelos<br>catalogados</span></div>
+          <div><strong>∞</strong><span>modelos<br>por encargo</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Selección de productos Full Ice">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-image hero-image-back">
+          <img src="./assets/catalog/rick-owens-ramones.jpg" alt="Rick Owens Ramones" loading="eager">
+        </div>
+        <div class="hero-image hero-image-front">
+          <img src="./assets/catalog/balenciaga-track.jpg" alt="Balenciaga Track" loading="eager">
+        </div>
+        <div class="hero-sticker">NEW<br><span>DROP</span></div>
+        <div class="hero-caption"><span>SELECCIÓN / 2026</span><strong>01 — 04</strong></div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Información de Full Ice">
+      <div class="ticker-track"><span>CALZADO</span><i>✦</i><span>ROPA</span><i>✦</i><span>ACCESORIOS</span><i>✦</i><span>POR ENCARGO</span><i>✦</i><span>CALZADO</span><i>✦</i><span>ROPA</span><i>✦</i><span>ACCESORIOS</span><i>✦</i><span>POR ENCARGO</span><i>✦</i></div>
+    </div>
+
+    <section class="catalog-section section-shell" id="catalogo">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> SELECCIÓN POR MARCA</p>
+          <h2>Los modelos que<br><em>estás buscando.</em></h2>
+        </div>
+      </div>
+
+      <div class="catalog-toolbar" id="catalogToolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Filtrar catálogo">
+          <button class="filter-tab active" data-category="Todos" type="button">Todos <span>128</span></button>
+          <button class="filter-tab" data-category="Calzado" type="button">Calzado</button>
+          <button class="filter-tab" data-category="Ropa" type="button">Ropa</button>
+          <button class="filter-tab" data-category="Accesorios" type="button">Accesorios</button>
+        </div>
+        <div class="select-filters">
+          <label class="select-wrap">Marca
+            <select id="brandFilter"><option value="Todas">Todas</option></select>
+          </label>
+        </div>
+      </div>
+
+      <div class="catalog-status" id="catalogStatus" aria-live="polite"></div>
+      <div id="productGrid"></div>
+      <div class="empty-state hidden" id="emptyState">
+        <span>∅</span>
+        <h3>No encontramos ese modelo.</h3>
+        <p>Prueba con otra búsqueda o escríbenos para solicitarlo por encargo.</p>
+      </div>
+    </section>
+
+    <section class="how-section section-shell" id="como-comprar">
+      <div class="how-header">
+        <p class="eyebrow"><span></span> SIMPLE / PERSONAL</p>
+        <h2>Tu pedido,<br><em>en tres pasos.</em></h2>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card"><span>01</span><h3>Elige tu modelo</h3><p>Explora el catálogo, selecciona talla, color y cantidad. Si no está, podemos buscarlo.</p></article>
+        <article class="step-card"><span>02</span><h3>Confirma tu pedido</h3><p>Completa tus datos y recibe la información para realizar la transferencia bancaria.</p></article>
+        <article class="step-card"><span>03</span><h3>Nosotros lo gestionamos</h3><p>Te enviamos el resumen por WhatsApp y te mantenemos al tanto del proceso.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="#inicio"><img src="./assets/full-ice-logo.png" alt="Full Ice"><span class="brand-fallback">FULL ICE</span></a>
+      <p>Selección privada.<br>Hecho para destacar.</p>
+      <a class="footer-link" href="#catalogo">Ver catálogo <span>↗</span></a>
+    </div>
+    <div class="footer-bottom"><span>© 2026 FULL ICE</span><span>MODELOS REFERENCIALES / COTIZACIÓN</span><span>NEGRO / PLATA</span></div>
+  </footer>
+
+  <div class="modal-backdrop" id="productModalBackdrop" hidden></div>
+  <section class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductName" hidden>
+    <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar detalle">×</button>
+    <div class="modal-product-image"><img id="modalProductImage" src="" alt=""></div>
+    <div class="modal-product-content">
+      <p class="eyebrow" id="modalProductMeta"><span></span> FULL ICE</p>
+      <h2 id="modalProductName"></h2>
+      <div class="modal-price-row"><strong id="modalProductPrice"></strong><span class="availability-pill">POR ENCARGO</span></div>
+      <p id="modalProductDescription" class="modal-description"></p>
+      <div class="variant-grid">
+        <label>Talla<select id="modalSize"><option value="Única">Única</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option></select></label>
+        <label>Color<select id="modalColor"><option>Negro</option><option>Blanco</option><option>Gris</option><option>Según foto</option></select></label>
+      </div>
+      <button class="button button-primary full-button" id="modalAddButton" type="button">Agregar al carrito <span>＋</span></button>
+      <p class="modal-note">Modelo referencial · La disponibilidad y procedencia se confirman antes de solicitarlo.</p>
+    </div>
+  </section>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compra" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow"><span></span> TU SELECCIÓN</p><h2>Carrito <small id="drawerCount">0</small></h2></div><button class="modal-close" id="cartClose" type="button" aria-label="Cerrar carrito">×</button></div>
+    <div class="cart-view" id="cartView">
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-empty" id="cartEmpty"><span>✦</span><h3>Tu carrito está vacío.</h3><p>Agrega un modelo para comenzar tu pedido por encargo.</p><button class="text-link" id="emptyGoCatalog" type="button">Explorar catálogo ↗</button></div>
+      <div class="cart-summary" id="cartSummary" hidden><div><span>Total</span><strong id="cartSubtotal">Consultar</strong></div><p>El valor final y el envío se confirman antes de gestionar el pedido.</p><button class="button button-primary full-button" id="checkoutButton" type="button">Continuar pedido <span>→</span></button></div>
+    </div>
+    <div class="checkout-view" id="checkoutView" hidden>
+      <button class="back-link" id="backToCart" type="button">← Volver al carrito</button>
+      <h3>Datos para tu pedido</h3>
+      <p class="checkout-lead">Completa tus datos. Luego te mostraremos la transferencia y prepararemos el mensaje para Full Ice.</p>
+      <form id="checkoutForm">
+        <label>Nombre completo<input name="name" required placeholder="Tu nombre"></label>
+        <label>WhatsApp<input name="phone" required placeholder="+56 9 ..."></label>
+        <label>Comuna / ciudad<input name="location" required placeholder="Santiago, Viña del Mar, etc."></label>
+        <label>Nota opcional<textarea name="note" rows="3" placeholder="Talla, color u otra indicación"></textarea></label>
+        <button class="button button-primary full-button" type="submit">Preparar pedido <span>→</span></button>
+      </form>
+    </div>
+    <div class="order-success" id="orderSuccess" hidden>
+      <div class="success-mark">✓</div>
+      <p class="eyebrow"><span></span> PEDIDO PREPARADO</p>
+      <h3>Ya casi es tuyo.</h3>
+      <p>Revisa los datos de transferencia y envía el resumen por WhatsApp para que podamos gestionar tu encargo.</p>
+      <div class="transfer-card"><span>DATOS DE TRANSFERENCIA / DEMO</span><strong id="transferBank">Banco de prueba</strong><p id="transferDetails">Cuenta vista · 000 000 000<br>RUT: XX.XXX.XXX-X<br>pedidos@fullice.cl</p></div>
+      <div class="success-actions"><a class="button button-primary full-button" id="whatsappLink" href="#" target="_blank" rel="noreferrer">Enviar por WhatsApp <span>↗</span></a><button class="button button-quiet full-button" id="copyOrderButton" type="button">Copiar resumen</button></div>
+      <p class="modal-note">Estos datos son de demostración. Se reemplazarán por tus datos reales antes de publicar.</p>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./catalog-data.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
